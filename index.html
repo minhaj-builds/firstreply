@@ -3,308 +3,554 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>FirstReply | Every clinic enquiry answered in 60 seconds</title>
-<meta name="description" content="For physio, chiro and osteo clinics: every call answered on the first ring and booked into Cliniko, plus website forms and Instagram messages answered in under 60 seconds. Founding price £600 setup + £350/month.">
-<meta property="og:title" content="FirstReply | Every clinic enquiry answered in 60 seconds">
-<meta property="og:description" content="Calls your team can't take are answered and booked into your diary. Website forms and Instagram DMs answered in under a minute. Test your clinic's reply time free.">
+<title>FirstReply | The AI front desk for physio, chiro & osteo clinics</title>
+<meta name="description" content="FirstReply answers every call your team can't take on the first ring, and every website and Instagram enquiry in under 60 seconds, then books the patient straight into Cliniko.">
+<meta property="og:title" content="FirstReply | Never lose a patient to voicemail again">
+<meta property="og:description" content="The AI front desk for independent clinics. Calls, website forms and Instagram DMs answered and booked into your diary, 24/7.">
 <meta property="og:image" content="og.png">
+<meta name="theme-color" content="#07131a">
 <link rel="icon" href="favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700;800&family=Inter:wght@400;500;600&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#f6f9f9;--card:#fff;--ink:#0f2a2e;--muted:#52696d;--line:#dde8e9;--brand:#0e8c86;--brand-d:#0a6d68;--soft:#e3f4f2;--warn:#b4472d;--warn-soft:#fbeae5;--amber:#ffb020;--ig:#c13584}
+:root{
+ --ink:#07131a;--ink2:#0c1d26;--ink3:#12303b;--line:rgba(255,255,255,.09);--line2:rgba(255,255,255,.16);
+ --tx:#eaf4f4;--tx2:#a5bcbf;--tx3:#6f878b;
+ --mint:#5ef0c0;--teal:#14b8a6;--amber:#ffc65c;--coral:#ff7a66;
+ --paper:#f6f8f7;--pink:#0f2a2e;--pmute:#5a6f73;--pline:#e2e9e8;
+ --r:18px;--max:1160px;
+}
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif}
-.wrap{max-width:1040px;margin:0 auto;padding:0 16px}
-header{padding:16px 0;display:flex;justify-content:space-between;align-items:center}
-.logo{font-weight:800;letter-spacing:-.02em;color:var(--brand-d);font-size:19px;text-decoration:none}
-.navcta{font-size:14px;font-weight:600;color:var(--brand-d);text-decoration:none;border:1.5px solid var(--brand);padding:7px 14px;border-radius:99px}
-.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:44px;align-items:center;padding:28px 0 60px}
-.eyebrow{display:inline-block;background:var(--soft);color:var(--brand-d);font-weight:600;font-size:13.5px;padding:5px 12px;border-radius:99px;margin-bottom:14px}
-h1{font-size:46px;line-height:1.08;letter-spacing:-.03em;margin:0 0 18px}
-h1 em{font-style:normal;color:var(--brand)}
-.lead{font-size:18.5px;color:var(--muted);margin:0 0 26px;max-width:34em}
-.btn{display:inline-block;background:var(--brand);color:#fff;text-decoration:none;font-weight:700;padding:14px 22px;border-radius:11px;border:0;font-size:16px;cursor:pointer;font-family:inherit}
-.btn:hover{background:var(--brand-d)}
-.btn.ghost{background:transparent;color:var(--brand-d);border:2px solid var(--brand)}
-.btn.ig{background:var(--ig)}
-.btns{display:flex;gap:12px;flex-wrap:wrap}
-.small{font-size:14px;color:var(--muted);margin-top:12px}
-.phone{background:var(--card);border:1px solid var(--line);border-radius:26px;padding:18px;box-shadow:0 20px 50px -25px rgba(15,42,46,.35);max-width:380px;justify-self:center;width:100%}
-.ph-top{display:flex;justify-content:space-between;font-size:13px;color:var(--muted);padding:0 4px 12px;border-bottom:1px solid var(--line);margin-bottom:14px}
-.msg{border-radius:14px;padding:10px 13px;margin:10px 0;font-size:14.5px;max-width:88%;animation:in .5s both}
-.msg small{display:block;font-size:11.5px;color:var(--muted);margin-top:4px}
-.them{background:#eef2f3}
-.us{background:var(--soft);margin-left:auto}
-.m1{animation-delay:.4s}.m2{animation-delay:2.2s}.m3{animation-delay:3.8s}.timer{animation-delay:2.4s}
-.timer{display:block;width:max-content;margin:2px auto 0;background:#18a06a;color:#fff;font-weight:700;font-size:13px;padding:5px 12px;border-radius:99px;animation:in .4s both}
-@keyframes in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
-@media (prefers-reduced-motion:reduce){.msg,.timer{animation:none}}
-.caption{font-size:12.5px;color:var(--muted);text-align:center;margin-top:10px}
-section{padding:56px 0;border-top:1px solid var(--line)}
-h2{font-size:30px;letter-spacing:-.02em;margin:0 0 10px;line-height:1.2}
-.sub{color:var(--muted);margin:0 0 28px;max-width:42em}
-.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px}
-.card h3{margin:6px 0 6px;font-size:18px}
-.card p{margin:0;color:var(--muted);font-size:15px}
-.num{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--soft);color:var(--brand-d);font-weight:700;font-size:14px}
-.compare{display:grid;grid-template-columns:1fr 1fr;gap:18px}
-.bad{background:var(--warn-soft);border-color:#f1d3ca}.bad h3{color:var(--warn)}
-.good{background:var(--soft);border-color:#c7e7e3}.good h3{color:var(--brand-d)}
-ul.clean{list-style:none;padding:0;margin:10px 0 0}
-ul.clean li{padding:6px 0 6px 28px;position:relative;font-size:15.5px}
-ul.clean li:before{content:"";position:absolute;left:4px;top:13px;width:12px;height:7px;border-left:2.5px solid var(--brand);border-bottom:2.5px solid var(--brand);transform:rotate(-45deg)}
-.bad ul.clean li:before{border:0;width:12px;height:2.5px;background:var(--warn);transform:none;top:17px}
-/* reply-time test */
-.test{background:var(--card);border:2px solid var(--brand);border-radius:18px;padding:26px}
-.q{margin:0 0 20px}
-.q label.t{display:block;font-weight:700;margin-bottom:8px}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--ink);color:var(--tx);font:16px/1.6 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 20px}
+h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;letter-spacing:-.035em;line-height:1.04;margin:0}
+.serif{font-family:"Instrument Serif",Georgia,serif;font-style:italic;font-weight:400;letter-spacing:-.01em}
+.grad{background:linear-gradient(92deg,var(--mint),#9ff7dc 40%,var(--amber));-webkit-background-clip:text;background-clip:text;color:transparent}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:var(--mint);letter-spacing:.02em;text-transform:uppercase}
+.eyebrow:before{content:"";width:18px;height:1.5px;background:var(--mint)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font:600 15.5px/1 Inter,sans-serif;padding:15px 22px;border-radius:12px;text-decoration:none;border:0;cursor:pointer;transition:transform .15s,box-shadow .2s,background .2s}
+.btn:active{transform:translateY(1px)}
+.btn-p{background:var(--mint);color:#04201a;box-shadow:0 10px 30px -10px rgba(94,240,192,.6),inset 0 -2px 0 rgba(0,0,0,.12)}
+.btn-p:hover{background:#7ff5cf}
+.btn-g{background:rgba(255,255,255,.06);color:var(--tx);border:1px solid var(--line2)}
+.btn-g:hover{background:rgba(255,255,255,.1)}
+.btn-ig{background:linear-gradient(90deg,#833ab4,#e1306c,#f77737);color:#fff}
+/* nav */
+nav{position:sticky;top:0;z-index:50;backdrop-filter:saturate(160%) blur(14px);-webkit-backdrop-filter:saturate(160%) blur(14px);background:rgba(7,19,26,.72);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo{display:flex;align-items:center;gap:9px;font:800 18px "Inter Tight",sans-serif;letter-spacing:-.03em;text-decoration:none}
+.logo i{width:26px;height:26px;border-radius:8px;background:conic-gradient(from 200deg,var(--mint),var(--teal),#0b6b63,var(--mint));display:grid;place-items:center;font-style:normal;font-size:14px;color:#04201a}
+.navlinks{display:flex;gap:28px;font-size:14.5px;color:var(--tx2)}
+.navlinks a{text-decoration:none}.navlinks a:hover{color:var(--tx)}
+nav .btn{padding:10px 16px;font-size:14px}
+/* hero */
+.hero{position:relative;padding:72px 0 40px;overflow:hidden}
+.hero:before{content:"";position:absolute;inset:-20% -10% auto;height:900px;background:radial-gradient(600px 380px at 70% 20%,rgba(20,184,166,.28),transparent 70%),radial-gradient(500px 300px at 15% 0%,rgba(255,198,92,.10),transparent 70%);pointer-events:none}
+.hero:after{content:"";position:absolute;inset:0;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:56px 56px;mask-image:radial-gradient(ellipse 70% 60% at 50% 20%,#000 30%,transparent 75%);-webkit-mask-image:radial-gradient(ellipse 70% 60% at 50% 20%,#000 30%,transparent 75%);opacity:.5;pointer-events:none}
+.hero .wrap{position:relative;z-index:1}
+.hgrid{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center}
+.pill{display:inline-flex;align-items:center;gap:10px;font-size:13.5px;color:var(--tx2);border:1px solid var(--line2);background:rgba(255,255,255,.04);padding:6px 14px 6px 6px;border-radius:99px;margin-bottom:24px}
+.pill b{background:var(--mint);color:#04201a;font-size:11.5px;padding:3px 9px;border-radius:99px;letter-spacing:.03em}
+h1{font-size:clamp(40px,6.2vw,74px);font-weight:800}
+h1 .serif{font-size:1.08em}
+.lede{font-size:19px;color:var(--tx2);max-width:33em;margin:22px 0 30px}
+.ctas{display:flex;gap:12px;flex-wrap:wrap}
+.micro{display:flex;gap:18px;flex-wrap:wrap;margin-top:22px;font-size:13.5px;color:var(--tx3)}
+.micro span:before{content:"✓ ";color:var(--mint)}
+/* live console */
+.console{position:relative;background:linear-gradient(180deg,rgba(18,48,59,.9),rgba(12,29,38,.95));border:1px solid var(--line2);border-radius:22px;padding:16px;box-shadow:0 40px 100px -30px rgba(0,0,0,.7),0 0 0 1px rgba(94,240,192,.05),inset 0 1px 0 rgba(255,255,255,.06)}
+.c-head{display:flex;align-items:center;justify-content:space-between;padding:2px 4px 14px;border-bottom:1px solid var(--line)}
+.dots i{display:inline-block;width:10px;height:10px;border-radius:50%;background:#2a3f47;margin-right:6px}
+.live{display:inline-flex;align-items:center;gap:7px;font-size:12.5px;color:var(--mint);font-weight:600}
+.live:before{content:"";width:8px;height:8px;border-radius:50%;background:var(--mint);box-shadow:0 0 0 0 rgba(94,240,192,.7);animation:pulse 1.8s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 9px rgba(94,240,192,0)}100%{box-shadow:0 0 0 0 rgba(94,240,192,0)}}
+.feed{display:flex;flex-direction:column;gap:10px;padding:14px 2px 6px;min-height:318px}
+.ev{display:grid;grid-template-columns:38px 1fr auto;gap:12px;align-items:center;background:rgba(255,255,255,.035);border:1px solid var(--line);border-radius:14px;padding:11px 12px;animation:evin .55s cubic-bezier(.2,.9,.3,1.2) both}
+@keyframes evin{from{opacity:0;transform:translateY(-10px) scale(.98)}}
+.ev .ic{width:38px;height:38px;border-radius:11px;display:grid;place-items:center;font-size:18px}
+.ic.call{background:rgba(255,122,102,.16)}.ic.web{background:rgba(20,184,166,.18)}.ic.ig{background:rgba(225,48,108,.18)}
+.ev .t{font-size:14px;font-weight:600;line-height:1.3}
+.ev .s{font-size:12.5px;color:var(--tx3);line-height:1.35;margin-top:2px}
+.badge{font:700 12px Inter;padding:5px 9px;border-radius:99px;white-space:nowrap}
+.badge.ok{background:rgba(94,240,192,.14);color:var(--mint)}
+.badge.wait{background:rgba(255,198,92,.14);color:var(--amber)}
+.c-foot{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;border-top:1px solid var(--line);padding-top:14px}
+.kpi{background:rgba(255,255,255,.03);border-radius:12px;padding:10px 12px}
+.kpi b{display:block;font:700 22px "Inter Tight";letter-spacing:-.03em}
+.kpi span{font-size:11.5px;color:var(--tx3)}
+.floaty{position:absolute;right:-14px;bottom:86px;background:#fff;color:#0f2a2e;border-radius:14px;padding:10px 14px;font-size:13px;font-weight:600;box-shadow:0 20px 40px -12px rgba(0,0,0,.5);display:flex;gap:10px;align-items:center;animation:float 5s ease-in-out infinite}
+.floaty em{font-style:normal;font-size:20px}
+@keyframes float{50%{transform:translateY(-8px)}}
+/* strip */
+.strip{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:rgba(255,255,255,.015)}
+.strip .wrap{display:grid;grid-template-columns:repeat(4,1fr)}
+.stat{padding:26px 20px;border-left:1px solid var(--line)}
+.stat:first-child{border-left:0}
+.stat b{display:block;font:800 34px "Inter Tight";letter-spacing:-.04em}
+.stat span{font-size:13.5px;color:var(--tx2)}
+/* sections */
+section{padding:110px 0;position:relative}
+.sh{max-width:760px;margin-bottom:54px}
+.sh.c{margin-left:auto;margin-right:auto;text-align:center}
+h2{font-size:clamp(32px,4.4vw,54px);font-weight:800;margin-top:14px}
+.sub{font-size:18px;color:var(--tx2);margin:18px 0 0}
+/* race */
+.race{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.lane{border-radius:var(--r);padding:26px;border:1px solid var(--line)}
+.lane.l1{background:linear-gradient(180deg,rgba(255,122,102,.08),transparent)}
+.lane.l2{background:linear-gradient(180deg,rgba(94,240,192,.09),transparent);border-color:rgba(94,240,192,.25)}
+.lane h3{font-size:20px;display:flex;justify-content:space-between;align-items:center}
+.lane h3 small{font:600 12px Inter;padding:4px 10px;border-radius:99px}
+.l1 h3 small{background:rgba(255,122,102,.16);color:var(--coral)}
+.l2 h3 small{background:rgba(94,240,192,.14);color:var(--mint)}
+.tl{list-style:none;margin:20px 0 0;padding:0;position:relative}
+.tl:before{content:"";position:absolute;left:52px;top:8px;bottom:8px;width:1.5px;background:var(--line2)}
+.tl li{display:grid;grid-template-columns:44px 18px 1fr;gap:12px;padding:9px 0;font-size:15px;align-items:start}
+.tl time{font:600 12.5px Inter;color:var(--tx3);padding-top:2px;text-align:right}
+.tl i{width:11px;height:11px;border-radius:50%;margin:6px 0 0 3px;position:relative;z-index:1}
+.l1 .tl i{background:var(--coral)}.l2 .tl i{background:var(--mint)}
+.tl .end{font-weight:700}
+.l1 .end{color:var(--coral)}.l2 .end{color:var(--mint)}
+/* product tabs */
+.tabs{display:inline-flex;gap:4px;background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:14px;padding:5px;margin-bottom:26px;flex-wrap:wrap}
+.tab{font:600 14.5px Inter;color:var(--tx2);background:none;border:0;padding:10px 16px;border-radius:10px;cursor:pointer}
+.tab[aria-selected=true]{background:var(--tx);color:var(--ink)}
+.prod{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+.pfeat h3{font-size:30px}
+.pfeat p{color:var(--tx2);font-size:16.5px}
+.pfeat ul{list-style:none;padding:0;margin:20px 0 0}
+.pfeat li{padding:10px 0 10px 32px;position:relative;border-top:1px solid var(--line);font-size:15.5px}
+.pfeat li:before{content:"";position:absolute;left:4px;top:17px;width:14px;height:8px;border-left:2px solid var(--mint);border-bottom:2px solid var(--mint);transform:rotate(-45deg)}
+.chat{background:#f3f6f6;color:#0f2a2e;border-radius:26px;padding:18px;min-height:430px;box-shadow:0 40px 90px -35px rgba(0,0,0,.8);border:8px solid #18262c;position:relative}
+.chat .ch{display:flex;align-items:center;gap:10px;padding:0 4px 12px;border-bottom:1px solid #dfe7e7;margin-bottom:8px}
+.chat .av{width:34px;height:34px;border-radius:50%;background:var(--teal);display:grid;place-items:center;color:#fff;font-weight:700;font-size:14px}
+.chat .ch b{display:block;font-size:14.5px;line-height:1.2}.chat .ch span{font-size:12px;color:#6b8285}
+.bub{max-width:84%;padding:10px 13px;border-radius:16px;margin:8px 0;font-size:14.5px;line-height:1.45;animation:evin .45s both}
+.bub.in{background:#fff;border:1px solid #e3eaea;border-bottom-left-radius:5px}
+.bub.out{background:#0f766e;color:#fff;margin-left:auto;border-bottom-right-radius:5px}
+.bub.sys{background:none;text-align:center;margin:10px auto;font-size:12px;color:#6b8285;max-width:100%}
+.bub.book{background:#e8fbf3;border:1px solid #b5ecd6;color:#0a5e45;font-weight:600}
+.timer{position:absolute;top:-14px;right:18px;background:var(--mint);color:#04201a;font:700 12.5px Inter;padding:6px 12px;border-radius:99px;box-shadow:0 10px 24px -8px rgba(94,240,192,.7)}
+/* demo */
+.demo{display:grid;grid-template-columns:.85fr 1.15fr;gap:64px;align-items:center}
+.vframe{width:100%;max-width:340px;margin:0 auto;border-radius:38px;padding:10px;background:#0b171d;border:1px solid var(--line2);box-shadow:0 50px 100px -30px rgba(0,0,0,.8),0 0 120px -20px rgba(20,184,166,.35)}
+.vframe video{width:100%;display:block;border-radius:30px;background:#000;aspect-ratio:9/16}
+.steps{counter-reset:s;display:grid;gap:14px;margin-top:28px}
+.step{display:grid;grid-template-columns:44px 1fr;gap:16px;padding:18px;border:1px solid var(--line);border-radius:16px;background:rgba(255,255,255,.02)}
+.step:before{counter-increment:s;content:counter(s,decimal-leading-zero);font:700 14px "Inter Tight";color:var(--mint);border:1px solid rgba(94,240,192,.3);border-radius:10px;height:40px;display:grid;place-items:center}
+.step b{display:block;font-size:16px}.step span{color:var(--tx2);font-size:14.5px}
+/* light sections */
+.light{background:var(--paper);color:var(--pink)}
+.light .sub,.light p{color:var(--pmute)}
+.light .eyebrow{color:var(--teal)}.light .eyebrow:before{background:var(--teal)}
+/* audit */
+.audit{display:grid;grid-template-columns:1.1fr .9fr;gap:22px;align-items:start}
+.card{background:#fff;border:1px solid var(--pline);border-radius:22px;padding:28px;box-shadow:0 30px 60px -40px rgba(15,42,46,.35)}
+.q{margin:0 0 22px}
+.q>label{display:block;font-weight:600;margin-bottom:10px;font-size:15.5px}
 .opts{display:flex;flex-wrap:wrap;gap:8px}
+.opts label{position:relative}
 .opts input{position:absolute;opacity:0;pointer-events:none}
-.opts span{display:inline-block;border:1.5px solid var(--line);border-radius:99px;padding:8px 14px;font-size:14.5px;cursor:pointer;background:#fff}
-.opts input:checked+span{border-color:var(--brand);background:var(--soft);color:var(--brand-d);font-weight:600}
-.opts input:focus-visible+span{outline:2px solid var(--brand);outline-offset:2px}
-.row2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-.field{display:block}
-.field span{display:block;font-weight:700;margin-bottom:6px;font-size:15px}
-.field input,.field select,.field textarea{width:100%;font:inherit;padding:11px 12px;border:1.5px solid var(--line);border-radius:10px;background:#fff;color:var(--ink)}
-.field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--brand)}
-.hint{font-size:13px;color:var(--muted);margin-top:4px}
-.result{display:none;margin-top:22px;border-radius:14px;padding:22px;background:#0f2a2e;color:#fff}
-.result.show{display:block}
-.grade{font-size:44px;font-weight:800;letter-spacing:-.02em;line-height:1}
-.result p{margin:10px 0 0;color:#cfe2e3}
-.result b{color:#fff}
-.result .big{color:var(--amber);font-weight:800}
-.result .btns{margin-top:18px}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
-.chip{font-size:13px;padding:5px 11px;border-radius:99px;background:rgba(255,255,255,.1)}
-.chip.slow{background:rgba(229,103,75,.3)}.chip.ok{background:rgba(24,160,106,.35)}
-video{width:100%;max-width:360px;border-radius:18px;display:block;margin:0 auto;background:#0f2a2e;box-shadow:0 20px 50px -25px rgba(15,42,46,.45)}
-.demo{display:grid;grid-template-columns:1fr 1fr;gap:36px;align-items:center}
-.price{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:start}
-.pbox{background:var(--card);border:2px solid var(--brand);border-radius:16px;padding:28px}
-.tag{display:inline-block;background:var(--soft);color:var(--brand-d);font-size:13px;font-weight:600;padding:4px 10px;border-radius:99px}
-.amount{font-size:42px;font-weight:800;letter-spacing:-.02em;margin:12px 0 0}
-.amount span{font-size:16px;font-weight:500;color:var(--muted)}
-details{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 20px;margin:10px 0}
-summary{font-weight:600;cursor:pointer}
-details p{color:var(--muted);margin:10px 0 0}
-.contact{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:26px;max-width:640px;margin:0 auto}
-.contact .field{margin-bottom:14px}
-.ok-note{display:none;margin-top:14px;background:var(--soft);border-radius:10px;padding:12px 14px;font-size:14.5px}
-.ok-note.show{display:block}
-footer{border-top:1px solid var(--line);padding:22px 0;font-size:13px;color:var(--muted)}
-@media (max-width:820px){
- .hero,.price,.compare,.demo,.row2{grid-template-columns:1fr}
- .grid3{grid-template-columns:1fr}
- h1{font-size:34px}
- h2{font-size:25px}
- .hero{gap:30px;padding-top:12px}
- .test,.contact{padding:18px}
+.opts span{display:inline-block;border:1.5px solid var(--pline);border-radius:10px;padding:9px 13px;font-size:14px;cursor:pointer;background:#fff;transition:.15s}
+.opts span:hover{border-color:#b9cccc}
+.opts input:checked+span{border-color:var(--teal);background:#e8f8f5;color:#0a5e57;font-weight:600}
+.opts input:focus-visible+span{outline:2px solid var(--teal);outline-offset:2px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.field{display:block;margin-bottom:14px}
+.field>span{display:block;font-weight:600;margin-bottom:6px;font-size:14.5px}
+.field input,.field select,.field textarea{width:100%;font:inherit;font-size:16px;padding:12px 13px;border:1.5px solid var(--pline);border-radius:11px;background:#fff;color:var(--pink)}
+.field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--teal);box-shadow:0 0 0 4px rgba(20,184,166,.12)}
+.hint{font-size:12.5px;color:var(--pmute);margin-top:5px}
+.score{background:var(--ink);color:var(--tx);border-radius:22px;padding:28px;position:sticky;top:84px;min-height:420px}
+.score .lbl{font-size:12.5px;color:var(--tx3);text-transform:uppercase;letter-spacing:.08em;font-weight:600}
+.gauge{position:relative;width:180px;height:180px;margin:18px auto 8px}
+.gauge svg{transform:rotate(-90deg)}
+.gauge .gv{position:absolute;inset:0;display:grid;place-items:center;text-align:center}
+.gauge .gv b{font:800 46px "Inter Tight";letter-spacing:-.04em;line-height:1}
+.gauge .gv span{font-size:12px;color:var(--tx3);display:block}
+.chips{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:10px 0 14px}
+.chip{font-size:12.5px;padding:5px 10px;border-radius:99px;background:rgba(255,255,255,.07)}
+.chip.slow{background:rgba(255,122,102,.18);color:#ffb3a7}.chip.ok{background:rgba(94,240,192,.14);color:var(--mint)}
+.score p{color:var(--tx2);font-size:14.5px;margin:8px 0}
+.score .money{font:800 30px "Inter Tight";color:var(--amber);letter-spacing:-.03em}
+.score .fine{font-size:12px;color:var(--tx3)}
+/* security grid */
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.tile{border:1px solid var(--line);border-radius:18px;padding:24px;background:linear-gradient(180deg,rgba(255,255,255,.035),rgba(255,255,255,.01))}
+.tile .ti{width:40px;height:40px;border-radius:11px;background:rgba(94,240,192,.1);display:grid;place-items:center;font-size:19px;margin-bottom:16px}
+.tile h3{font-size:18px;letter-spacing:-.02em;margin-bottom:6px}
+.tile p{color:var(--tx2);font-size:14.5px;margin:0}
+/* timeline */
+.week{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.wk{background:#fff;border:1px solid var(--pline);border-radius:18px;padding:22px}
+.wk small{font:700 12px Inter;color:var(--teal);letter-spacing:.06em;text-transform:uppercase}
+.wk h3{font-size:19px;margin:8px 0 6px;letter-spacing:-.02em}
+.wk p{font-size:14.5px;margin:0}
+.wk .you{display:inline-block;margin-top:12px;font-size:12px;font-weight:600;background:#fff4dc;color:#8a5a00;padding:4px 9px;border-radius:99px}
+/* pricing */
+.price{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:stretch}
+.plan{border:1px solid var(--line);border-radius:24px;padding:32px;background:rgba(255,255,255,.02)}
+.plan.hot{background:linear-gradient(180deg,rgba(94,240,192,.1),rgba(20,184,166,.03));border-color:rgba(94,240,192,.35);position:relative}
+.plan .tag{display:inline-block;font:700 12px Inter;letter-spacing:.05em;text-transform:uppercase;padding:5px 11px;border-radius:99px;background:var(--mint);color:#04201a}
+.plan .tag.g{background:rgba(255,255,255,.08);color:var(--tx2)}
+.amt{font:800 54px "Inter Tight";letter-spacing:-.045em;margin:18px 0 0;line-height:1}
+.amt span{font:500 15px Inter;color:var(--tx2);letter-spacing:0}
+.amt2{font:700 26px "Inter Tight";margin:8px 0 0;letter-spacing:-.03em}
+.amt2 span{font:500 14px Inter;color:var(--tx2)}
+.plan ul{list-style:none;padding:0;margin:22px 0 26px}
+.plan li{padding:8px 0 8px 28px;position:relative;font-size:15px;color:var(--tx2)}
+.plan li:before{content:"";position:absolute;left:3px;top:14px;width:12px;height:7px;border-left:2px solid var(--mint);border-bottom:2px solid var(--mint);transform:rotate(-45deg)}
+.guar{margin-top:20px;border:1px dashed rgba(255,198,92,.45);border-radius:16px;padding:16px 18px;display:flex;gap:14px;align-items:flex-start;color:var(--tx2);font-size:14.5px}
+.guar b{color:var(--amber)}
+/* faq */
+.faq{display:grid;grid-template-columns:.8fr 1.2fr;gap:56px}
+details{border-bottom:1px solid var(--pline);padding:4px 0}
+summary{list-style:none;cursor:pointer;padding:18px 36px 18px 0;font:600 17px "Inter Tight";letter-spacing:-.01em;position:relative;color:var(--pink)}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"+";position:absolute;right:4px;top:12px;font:400 26px Inter;color:var(--teal);transition:transform .2s}
+details[open] summary:after{transform:rotate(45deg)}
+details p{margin:0 0 18px;font-size:15.5px}
+/* final */
+.final{text-align:center;overflow:hidden}
+.final:before{content:"";position:absolute;left:50%;top:0;width:900px;height:500px;transform:translateX(-50%);background:radial-gradient(closest-side,rgba(20,184,166,.25),transparent);pointer-events:none}
+.final .card{max-width:620px;margin:40px auto 0;text-align:left;position:relative}
+.ok{display:none;margin-top:14px;background:#e8f8f5;border-radius:12px;padding:13px 15px;font-size:14.5px;color:#0a5e57}
+.ok.show{display:block}
+footer{border-top:1px solid var(--line);padding:34px 0;color:var(--tx3);font-size:13.5px}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .7s,transform .7s cubic-bezier(.2,.8,.2,1)}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}.reveal{opacity:1;transform:none;transition:none}}
+@media (max-width:900px){
+ .hgrid,.race,.prod,.demo,.audit,.price,.faq{grid-template-columns:1fr}
+ .grid3,.week{grid-template-columns:1fr 1fr}
+ .strip .wrap{grid-template-columns:1fr 1fr}
+ .stat:nth-child(3){border-left:0}.stat{border-top:1px solid var(--line)}.stat:nth-child(-n+2){border-top:0}
+ .navlinks{display:none}
+ .score{position:static}
+ .demo{gap:36px}
+ section{padding:80px 0}
+ .floaty{right:8px}
+}
+@media (max-width:560px){
+ .grid3,.week,.row2{grid-template-columns:1fr}
+ .hero{padding-top:44px}
+ .lede{font-size:17px}
+ .card,.plan,.score{padding:20px}
+ .c-foot{grid-template-columns:1fr 1fr 1fr;gap:6px}.kpi{padding:8px}.kpi b{font-size:18px}
+ .stat{padding:20px 16px}.stat b{font-size:28px}
+ nav .btn{display:none}
+ .floaty{display:none}
 }
 </style>
 </head>
 <body>
-<div class="wrap"><header><a class="logo" href="#">FirstReply</a><a class="navcta" href="#test">Test your reply time</a></header></div>
 
-<main class="wrap">
- <div class="hero">
-  <div>
-   <span class="eyebrow">For physio, chiro &amp; osteo clinics</span>
-   <h1>Every new patient enquiry answered in <em>under 60 seconds</em>. Even at 9 PM on a Sunday.</h1>
-   <p class="lead">When people are in pain, they message two or three clinics and book whichever one answers first. FirstReply answers every call your team can't take on the first ring and books it straight into your Cliniko diary. Website forms and Instagram messages get a reply in under a minute, with real appointment times.</p>
-   <div class="btns">
-    <a class="btn" href="#test">Test your reply time (free, 30 sec)</a>
-    <a class="btn ghost" href="#demo">Watch the 90-second demo</a>
-   </div>
-   <p class="small">Founding price for the first 3 clinics: £600 setup · £350/month · live in about a week · no contract</p>
+<nav><div class="wrap">
+ <a class="logo" href="#top"><i>↩</i>FirstReply</a>
+ <div class="navlinks"><a href="#product">Product</a><a href="#demo">Demo</a><a href="#audit">Free audit</a><a href="#trust">Security</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a></div>
+ <a class="btn btn-p" href="#audit">Test your clinic</a>
+</div></nav>
+
+<header class="hero" id="top"><div class="wrap"><div class="hgrid">
+ <div>
+  <div class="pill"><b>CLINIKO</b>Books straight into your diary</div>
+  <h1>Never lose a patient to <span class="serif grad">voicemail</span> again.</h1>
+  <p class="lede">FirstReply is the AI front desk for physio, chiro and osteo clinics. It answers every call your team can't take on the first ring, replies to website and Instagram enquiries in under 60 seconds, and books the patient straight into your diary.</p>
+  <div class="ctas">
+   <a class="btn btn-p" href="#audit">Get your free reply-time audit →</a>
+   <a class="btn btn-g" href="#demo">▶ Watch it book 3 patients</a>
   </div>
-  <div class="phone" aria-label="Example of an enquiry being answered">
-   <div class="ph-top"><span>Website enquiry</span><span>Tue 9:47 PM</span></div>
-   <div class="msg them m1">Hi, lower back pain for 2 weeks. Can I get seen this week?<small>Tom · 9:47 PM</small></div>
-   <div class="msg us m2">Hi Tom, sorry your back's been playing up. Yes! We have Thursday 8:15 AM or Friday 5:30 PM with Sarah, our senior physio. Which suits you?<small>Your clinic · 9:47 PM</small></div>
-   <span class="timer">Replied in 38 seconds</span>
-   <div class="msg them m3">Thursday 8:15 please!<small>Tom · 9:49 PM</small></div>
-   <p class="caption">Example. Real replies use your clinic's hours, prices and tone.</p>
+  <div class="micro"><span>Live in 7 days</span><span>Keeps your number</span><span>No contract</span></div>
+ </div>
+ <div class="console" aria-label="Example of FirstReply's live activity feed">
+  <div class="c-head"><span class="dots"><i></i><i></i><i></i></span><span class="live">Live · example clinic</span></div>
+  <div class="feed" id="feed"></div>
+  <div class="c-foot">
+   <div class="kpi"><b id="k1">0</b><span>answered today</span></div>
+   <div class="kpi"><b id="k2">0</b><span>booked</span></div>
+   <div class="kpi"><b>0</b><span>sent to voicemail</span></div>
+  </div>
+  <div class="floaty"><em>📅</em><div>Booked into Cliniko<br><span style="font-weight:500;color:#5a6f73">Thu 1:00 PM · Sarah</span></div></div>
+ </div>
+</div></div></header>
+
+<div class="strip"><div class="wrap">
+ <div class="stat"><b>1 ring</b><span>to answer calls your team can't take</span></div>
+ <div class="stat"><b>&lt; 60 sec</b><span>to reply to forms and DMs</span></div>
+ <div class="stat"><b>24 / 7</b><span>evenings, weekends, bank holidays</span></div>
+ <div class="stat"><b>7 days</b><span>from first call to live</span></div>
+</div></div>
+
+<section id="why"><div class="wrap">
+ <div class="sh reveal"><span class="eyebrow">The problem</span><h2>The first clinic to answer <span class="serif grad">gets the patient.</span></h2>
+ <p class="sub">Someone with a locked back doesn't wait for a callback. They try the next clinic on Google. Same patient, same evening, two very different outcomes:</p></div>
+ <div class="race">
+  <div class="lane l1 reveal"><h3>A typical clinic <small>Lost</small></h3>
+   <ol class="tl">
+    <li><time>12:20</time><i></i><span>Patient calls. Every physio is in treatment.</span></li>
+    <li><time>12:21</time><i></i><span>Voicemail. They don't leave a message.</span></li>
+    <li><time>12:23</time><i></i><span>They search again and call the next clinic.</span></li>
+    <li><time>17:40</time><i></i><span>Your team sees the missed call and rings back.</span></li>
+    <li><time>17:41</time><i></i><span class="end">"Thanks, I've already booked elsewhere."</span></li>
+   </ol></div>
+  <div class="lane l2 reveal"><h3>With FirstReply <small>Booked</small></h3>
+   <ol class="tl">
+    <li><time>12:20</time><i></i><span>Patient calls. Every physio is in treatment.</span></li>
+    <li><time>12:20</time><i></i><span>FirstReply answers on the first ring.</span></li>
+    <li><time>12:20</time><i></i><span>It checks the real diary and offers two times.</span></li>
+    <li><time>12:21</time><i></i><span>The appointment is created in Cliniko. SMS confirmation sent.</span></li>
+    <li><time>12:21</time><i></i><span class="end">Your team finishes treatment to a new booking.</span></li>
+   </ol></div>
+ </div>
+</div></section>
+
+<section id="product" style="padding-top:20px"><div class="wrap">
+ <div class="sh reveal"><span class="eyebrow">The product</span><h2>One front desk. <span class="serif grad">Every channel.</span></h2>
+ <p class="sub">Patients reach you in three ways. FirstReply covers all three with the same voice, the same rules and the same diary.</p></div>
+ <div class="tabs" role="tablist">
+  <button class="tab" role="tab" aria-selected="true" data-t="call">📞 Phone calls</button>
+  <button class="tab" role="tab" aria-selected="false" data-t="web">🌐 Website forms</button>
+  <button class="tab" role="tab" aria-selected="false" data-t="ig">💬 Instagram &amp; Facebook</button>
+ </div>
+ <div class="prod">
+  <div class="pfeat" id="pfeat"></div>
+  <div class="chat" id="chat" aria-live="polite"></div>
+ </div>
+</div></section>
+
+<section id="demo" style="background:linear-gradient(180deg,transparent,rgba(20,184,166,.06),transparent)"><div class="wrap"><div class="demo">
+ <div class="vframe reveal"><video src="demo.mp4" controls playsinline preload="metadata" poster="demo-poster.jpg">Your browser can't play this video.</video></div>
+ <div class="reveal">
+  <span class="eyebrow">See it work</span><h2>Three patients. <span class="serif grad">Zero replies typed.</span></h2>
+  <p class="sub">A website form at 9:47 PM. An Instagram message on Sunday morning. A call mid-treatment. Watch each one get answered and booked.</p>
+  <div class="steps">
+   <div class="step"><div><b>Answers instantly, in your clinic's voice</b><span>Your hours, prices, practitioners and tone. Not a script, not a phone menu.</span></div></div>
+   <div class="step"><div><b>Books into the real diary</b><span>It reads live availability in Cliniko and creates the appointment. No double-bookings.</span></div></div>
+   <div class="step"><div><b>Hands anything clinical to a human</b><span>It never diagnoses. Red flags and clinical questions go straight to your team.</span></div></div>
   </div>
  </div>
+</div></div></section>
 
- <section id="test">
-  <h2>How fast does your clinic really reply?</h2>
-  <p class="sub">Answer four quick questions. You'll see where enquiries are most likely to slip away, and roughly what that could cost you. Nothing is sent anywhere; it all runs in your browser.</p>
-  <form class="test" id="rt" onsubmit="return false">
-   <div class="q"><label class="t">1. A website form arrives at 9 PM on a Tuesday. When does the patient hear back?</label>
-    <div class="opts" data-q="form">
-     <label><input type="radio" name="form" value="1"><span>Within 5 minutes</span></label>
-     <label><input type="radio" name="form" value="60"><span>Within an hour</span></label>
+<section class="light" id="audit"><div class="wrap">
+ <div class="sh reveal"><span class="eyebrow">Free reply-time audit</span><h2>How fast does your clinic really answer?</h2>
+ <p class="sub">Four questions, 30 seconds. See where patients slip away and what that could be worth. It runs entirely in your browser; nothing is sent anywhere.</p></div>
+ <div class="audit">
+  <form class="card" id="rt" onsubmit="return false">
+   <div class="q"><label>A website form arrives at 9 PM on a Tuesday. When does the patient hear back?</label>
+    <div class="opts">
+     <label><input type="radio" name="form" value="1"><span>Within 5 min</span></label>
+     <label><input type="radio" name="form" value="60"><span>Within the hour</span></label>
      <label><input type="radio" name="form" value="720" checked><span>Next morning</span></label>
      <label><input type="radio" name="form" value="1440"><span>Next day or later</span></label>
      <label><input type="radio" name="form" value="9999"><span>Not sure</span></label>
     </div></div>
-   <div class="q"><label class="t">2. An Instagram or Facebook message arrives on Sunday morning. When is it answered?</label>
+   <div class="q"><label>An Instagram message arrives on Sunday morning. When is it answered?</label>
     <div class="opts">
-     <label><input type="radio" name="dm" value="1"><span>Within 5 minutes</span></label>
+     <label><input type="radio" name="dm" value="1"><span>Within 5 min</span></label>
      <label><input type="radio" name="dm" value="60"><span>Same day</span></label>
      <label><input type="radio" name="dm" value="1440" checked><span>Monday</span></label>
-     <label><input type="radio" name="dm" value="9999"><span>Not sure / no one checks</span></label>
+     <label><input type="radio" name="dm" value="9999"><span>Not sure</span></label>
     </div></div>
-   <div class="q"><label class="t">3. Every practitioner is in treatment and the phone rings. What happens?</label>
+   <div class="q"><label>Everyone is in treatment and the phone rings. What happens?</label>
     <div class="opts">
      <label><input type="radio" name="call" value="1"><span>Reception always answers</span></label>
-     <label><input type="radio" name="call" value="120"><span>We call back within a couple of hours</span></label>
-     <label><input type="radio" name="call" value="720" checked><span>Voicemail, we call back when we can</span></label>
+     <label><input type="radio" name="call" value="120"><span>We call back within 2 hours</span></label>
+     <label><input type="radio" name="call" value="720" checked><span>Voicemail, we call back later</span></label>
      <label><input type="radio" name="call" value="9999"><span>Not sure</span></label>
     </div></div>
    <div class="row2">
-    <label class="field"><span>4. New patient enquiries a week (roughly)</span><input id="enq" type="number" min="1" max="500" value="15" inputmode="numeric"><div class="hint">Calls, forms and messages together.</div></label>
+    <label class="field"><span>New enquiries a week</span><input id="enq" type="number" min="1" max="500" value="15" inputmode="numeric"><div class="hint">Calls, forms and messages together.</div></label>
     <label class="field"><span>Value of a new patient (£)</span><input id="val" type="number" min="20" max="5000" value="300" inputmode="numeric"><div class="hint">E.g. a course of 5 sessions at £60.</div></label>
    </div>
-   <div class="btns" style="margin-top:18px"><button class="btn" id="go" type="button">Show my result</button></div>
-   <div class="result" id="res" aria-live="polite"></div>
   </form>
- </section>
+  <aside class="score" id="score" aria-live="polite"></aside>
+ </div>
+</div></section>
 
- <section id="demo">
-  <div class="demo">
-   <div>
-    <h2>Watch three enquiries get answered in under a minute</h2>
-    <p class="sub">A website form at 9:47 PM, an Instagram message on Sunday morning, and a call at lunchtime while every physio is in treatment. Each one is answered in under a minute and booked.</p>
-    <ul class="clean">
-     <li>Replies in your clinic's name and tone, with your real prices and hours</li>
-     <li>Checks real free times in Cliniko and books the appointment</li>
-     <li>Emails your team a short summary of every new enquiry</li>
-     <li>Sends anything clinical straight to a practitioner</li>
-    </ul>
-   </div>
-   <video src="demo.mp4" controls playsinline preload="metadata" poster="demo-poster.jpg">Your browser can't play this video.</video>
+<section id="trust"><div class="wrap">
+ <div class="sh reveal"><span class="eyebrow">Safety, privacy &amp; control</span><h2>Built for clinics, <span class="serif grad">not call centres.</span></h2>
+ <p class="sub">Healthcare is trust. These are the rules FirstReply runs on, in writing, for every clinic.</p></div>
+ <div class="grid3">
+  <div class="tile reveal"><div class="ti">🩺</div><h3>Never gives clinical advice</h3><p>No diagnosis, no treatment advice. Clinical questions and red-flag symptoms are passed to a practitioner, and emergencies are directed to 999 or 111.</p></div>
+  <div class="tile reveal"><div class="ti">🔊</div><h3>Always honest with patients</h3><p>On the phone it says it's the clinic's AI assistant and that calls are recorded. It never pretends to be a person.</p></div>
+  <div class="tile reveal"><div class="ti">🔐</div><h3>UK GDPR first</h3><p>We sign a data-processing agreement with every clinic. You stay the data controller. Only booking details are collected: no medical history.</p></div>
+  <div class="tile reveal"><div class="ti">🧑‍⚕️</div><h3>Humans can take over</h3><p>Your team can jump into any conversation. When staff reply, FirstReply steps back on that thread.</p></div>
+  <div class="tile reveal"><div class="ti">🧾</div><h3>Every interaction logged</h3><p>A summary of each call and message lands in your inbox, so nothing happens that you can't see.</p></div>
+  <div class="tile reveal"><div class="ti">🛟</div><h3>Fails safe</h3><p>If anything can't be booked, the patient is told the team will call back today, and you're alerted at once. No silent failures.</p></div>
+ </div>
+</div></section>
+
+<section class="light" id="how"><div class="wrap">
+ <div class="sh reveal"><span class="eyebrow">Onboarding</span><h2>Live in 7 days. About 30 minutes of your time.</h2>
+ <p class="sub">We do the build. You tell us how your clinic works, then test it until you're happy.</p></div>
+ <div class="week">
+  <div class="wk reveal"><small>Day 1</small><h3>Setup call</h3><p>Hours, prices, practitioners, appointment types and how you like to speak to patients.</p><span class="you">15 min of your time</span></div>
+  <div class="wk reveal"><small>Days 2–4</small><h3>We build it</h3><p>Your phone assistant, website form and Instagram, connected to Cliniko and tested on 50+ realistic enquiries.</p></div>
+  <div class="wk reveal"><small>Days 5–6</small><h3>You test it</h3><p>Ring it, message it, try to trip it up. We tune every answer until it sounds like your clinic.</p><span class="you">15 min of your time</span></div>
+  <div class="wk reveal"><small>Day 7</small><h3>Go live</h3><p>Set your phone to forward unanswered calls. That's it: every patient now gets an answer.</p></div>
+ </div>
+</div></section>
+
+<section id="pricing"><div class="wrap">
+ <div class="sh c reveal"><span class="eyebrow">Pricing</span><h2>Pays for itself with <span class="serif grad">one patient a month.</span></h2>
+ <p class="sub">A new patient booking a course of treatment is typically worth £300–450 to a clinic.</p></div>
+ <div class="price">
+  <div class="plan hot reveal">
+   <span class="tag">Founding partner · 3 clinics only</span>
+   <p class="amt">£600 <span>one-time setup</span></p>
+   <p class="amt2">+ £350 <span>/ month, locked for 12 months</span></p>
+   <ul>
+    <li>AI phone assistant on the first ring, 24/7 (500 minutes a month included)</li>
+    <li>Books directly into Cliniko, with SMS confirmations</li>
+    <li>Website form + Instagram + Facebook replies in under 60 seconds</li>
+    <li>Summary of every call and enquiry, emailed to your team</li>
+    <li>Monthly review and unlimited changes</li>
+    <li>In return: an honest review and a short case study, if you're happy</li>
+   </ul>
+   <a class="btn btn-p" href="#start" style="width:100%">Apply for a founding spot</a>
   </div>
- </section>
-
- <section>
-  <h2>What happens to enquiries now, and after</h2>
-  <p class="sub">Most clinics are great once the patient is in the room. The leak happens before that: in the inbox, the DMs and the voicemail.</p>
-  <div class="compare">
-   <div class="card bad"><h3>Today</h3>
-    <ul class="clean">
-     <li>Evening forms and weekend DMs wait until someone's free</li>
-     <li>Calls during treatment go to voicemail, and most people don't leave one</li>
-     <li>The patient books with the clinic that answered first</li>
-     <li>You paid for that enquiry (Google, ads, referrals) and lost it anyway</li>
-    </ul></div>
-   <div class="card good"><h3>With FirstReply</h3>
-    <ul class="clean">
-     <li>Every form and DM gets a helpful, personal answer within a minute</li>
-     <li>Calls your team can't take are answered on the first ring and booked</li>
-     <li>The appointment appears in your Cliniko diary, with an SMS confirmation to the patient</li>
-     <li>Your team sees a summary of each enquiry, with urgent ones flagged</li>
-    </ul></div>
+  <div class="plan reveal">
+   <span class="tag g">Standard</span>
+   <p class="amt">£1,200 <span>one-time setup</span></p>
+   <p class="amt2">+ £400 <span>/ month</span></p>
+   <ul>
+    <li>Everything in the founding plan</li>
+    <li>Extra call minutes at £0.30 / min</li>
+    <li>No minimum term, cancel with 30 days' notice</li>
+    <li>Quoted in AUD, NZD or EUR on request</li>
+   </ul>
+   <div class="guar"><span style="font-size:22px">🛡️</span><div><b>The 3-booking guarantee.</b> If FirstReply doesn't book at least 3 appointments your team would otherwise have missed in the first 30 days, month 2 is free.</div></div>
+   <p style="color:var(--tx3);font-size:13.5px;margin-top:16px">Pay 50% of setup to start. Pay the rest only after you've rung it yourself and watched it book.</p>
   </div>
- </section>
+ </div>
+</div></section>
 
- <section>
-  <h2>How it works</h2>
-  <p class="sub">You keep your phone number, website and Cliniko. Unanswered calls forward to FirstReply, and bookings land in your diary like any other.</p>
-  <div class="grid3">
-   <div class="card"><span class="num">1</span><h3>15-minute setup call</h3><p>Your hours, prices, practitioners, appointment types, and how you like to talk to patients. You create a Cliniko API key in your settings.</p></div>
-   <div class="card"><span class="num">2</span><h3>We build and test it</h3><p>We set up the phone assistant, your website form and Instagram/Facebook, then you ring and message it until every answer sounds like your clinic.</p></div>
-   <div class="card"><span class="num">3</span><h3>It runs every day</h3><p>Missed calls, evening forms and weekend DMs get answered and booked. You get a summary of every call by email, and we review and adjust monthly.</p></div>
-  </div>
- </section>
+<section class="light" id="faq"><div class="wrap"><div class="faq">
+ <div class="reveal"><span class="eyebrow">Questions</span><h2>What clinic owners ask before they buy.</h2><p class="sub">Straight answers, including the uncomfortable ones. Anything else: <a href="https://ig.me/m/firstreply.clinics" style="color:var(--teal)">message us</a>.</p></div>
+ <div>
+  <details open><summary>What happens if the AI gets something wrong?</summary><p>It only answers from the facts you approve: your prices, hours, services and policies. If it isn't sure, it says a team member will call back and flags it to you. It can't invent prices, can't give clinical advice, and every conversation is summarised to you, so mistakes are visible and fixed within a day.</p></details>
+  <details><summary>Will patients hate talking to an AI?</summary><p>Patients mostly care about being helped quickly. The alternative at 12:20 PM is voicemail, and most people don't leave one. FirstReply is warm, uses their name and gets them booked. Anyone who wants a person is offered a callback.</p></details>
+  <details><summary>Do we lose our phone number or change our systems?</summary><p>No. You keep your number, website and Cliniko. You set your phone line to forward calls that aren't answered (and after-hours calls, if you want) to FirstReply. Your team still answers whenever they can.</p></details>
+  <details><summary>Can it reschedule and cancel too?</summary><p>Yes, if you want it to. It can move or cancel appointments in line with your cancellation policy and note the reason for your team. Some clinics prefer to keep changes human; you choose on the setup call.</p></details>
+  <details><summary>What if we don't use Cliniko?</summary><p>Cliniko is fully supported today. For other systems (Jane, Nookal, Writeupp and others) we check their booking API on the setup call; if direct booking isn't possible, FirstReply offers your online booking link and sends the details to your team.</p></details>
+  <details><summary>How is patient data handled?</summary><p>You remain the data controller and we sign a data-processing agreement (UK GDPR / EU GDPR; Privacy Act for Australia and New Zealand). Only what's needed to book is collected, data is processed by established providers, and call recordings and transcripts are deleted on a schedule you choose.</p></details>
+  <details><summary>How much of our time does it take?</summary><p>About 30 minutes in total: a 15-minute setup call and 15 minutes testing before go-live. We do the build, the integration and the monthly tuning.</p></details>
+  <details><summary>What does it really cost each month?</summary><p>£350 a month at the founding price, including 500 call minutes (roughly 150+ typical booking calls). Extra minutes are £0.30. No hidden platform fees, no contract after the founding term.</p></details>
+  <details><summary>Who's behind FirstReply?</summary><p>A small, specialist automation studio that only builds front-desk systems for independent clinics. We work remotely, by video call and message, which is how we keep the price this low. We're taking 3 founding clinics so each one gets close, hands-on attention.</p></details>
+  <details><summary>What if it doesn't work for us?</summary><p>You only pay the second half of setup after you've tested it yourself. Then the 3-booking guarantee covers your first month, and there's no long contract after that.</p></details>
+ </div>
+</div></div></section>
 
- <section id="price">
-  <div class="price">
-   <div>
-    <h2>Simple, fixed price</h2>
-    <p class="sub">One new patient booking a course of 5–6 sessions (£300–450) covers a month. Guarantee: if it doesn't book at least 3 appointments your team would have missed in the first 30 days, month 2 is free.</p>
-    <ul class="clean">
-     <li>AI phone assistant answers calls your team can't take, on the first ring, 24/7 (500 call minutes a month included)</li>
-     <li>Books straight into Cliniko, with an SMS confirmation to the patient</li>
-     <li>Website form, Instagram and Facebook messages answered in under 60 seconds</li>
-     <li>Summary of every call and enquiry emailed to your team</li>
-     <li>Monthly review of the replies, plus changes whenever you need them</li>
-     <li>No long contract. Cancel the monthly part any time.</li>
-    </ul>
-   </div>
-   <div class="pbox">
-    <span class="tag">Founding price · first 3 clinics</span>
-    <p class="amount">£600 <span>one-time setup <s style="opacity:.6">£1,200</s></span></p>
-    <p class="amount" style="font-size:30px;margin-top:4px">+ £350 <span>per month, locked for 12 months <s style="opacity:.6">£400</s></span></p>
-    <p class="small" style="margin-top:16px">Pay 50% (£300) to start. Pay the rest only after you've called and messaged it yourself and watched it book. In return for the founding price we ask for an honest review and a short case study if you're happy. Extra call minutes £0.30/min. Prices in GBP; we invoice in AUD, NZD, EUR or USD at the day's rate if you prefer.</p>
-    <div class="btns" style="margin-top:10px"><a class="btn" href="#start">Ask about a spot</a></div>
-   </div>
-  </div>
- </section>
+<section class="final" id="start"><div class="wrap">
+ <div class="reveal"><span class="eyebrow">Free, no call needed</span><h2 style="max-width:820px;margin-left:auto;margin-right:auto">Find out what your patients hear <span class="serif grad">when you can't pick up.</span></h2>
+ <p class="sub" style="max-width:640px;margin-left:auto;margin-right:auto">We'll send your clinic a test enquiry after hours and try a lunchtime call if you'd like, then send you exactly what a patient experienced, plus a recording of FirstReply handling the same enquiry.</p></div>
+ <form class="card" id="cf" onsubmit="return false" style="color:var(--pink)">
+  <label class="field"><span>Clinic name</span><input id="c_name" required autocomplete="organization" placeholder="e.g. Riverside Physio"></label>
+  <label class="field"><span>Town or website</span><input id="c_site" placeholder="e.g. Leeds, or riversidephysio.co.uk"></label>
+  <label class="field"><span>What should we test?</span>
+   <select id="c_what"><option>Everything: website, Instagram and a lunchtime call</option><option>Website form + Instagram only</option><option>Just a lunchtime call</option><option>I'd like a founding spot</option></select></label>
+  <label class="field"><span>Anything else? (optional)</span><textarea id="c_msg" rows="2" placeholder="e.g. we use Cliniko, 4 physios"></textarea></label>
+  <button class="btn btn-ig" id="send" type="button" style="width:100%">Send my audit request via Instagram</button>
+  <p class="hint" style="margin-top:10px;text-align:center">Copies your details and opens a DM to @firstreply.clinics. Paste and send; we reply within a few hours.</p>
+  <div class="ok" id="okn"></div>
+ </form>
+</div></section>
 
- <section>
-  <h2>Questions clinics ask</h2>
-  <details><summary>Is it AI? Will patients feel fobbed off?</summary><p>Yes. On the phone it says it's the clinic's AI assistant and that calls are recorded, and in messages it introduces itself as your clinic's assistant. It isn't a menu or a canned auto-reply: it reads what the patient asked, answers it with your real details, and offers times. You approve sample replies before anything goes live, and a person can take over any conversation.</p></details>
-  <details><summary>What about clinical questions and patient privacy (UK GDPR, HIPAA)?</summary><p>It never diagnoses or gives treatment advice. Clinical questions are passed to your team. It only collects what's needed to book (name, contact, reason for visit) and doesn't ask for medical history. We sign a data-processing agreement with every clinic and use providers that support GDPR. For US clinics that need a HIPAA BAA, tell us at the start and we'll build only on services that sign one.</p></details>
-  <details><summary>Do I need new software or a new website?</summary><p>No. It works with your current website form, Instagram, Facebook and phone number. It books straight into Cliniko using an API key you create in your Cliniko settings. Your team sees the appointment like any other booking.</p></details>
-  <details><summary>What if a patient asks something it can't answer?</summary><p>It says a team member will get back to them and flags the enquiry to you straight away. It's instructed never to make up prices, times or clinical information.</p></details>
-  <details><summary>Do we lose our phone number?</summary><p>No. You keep your number. You set your phone line to forward calls that aren't answered (and after-hours calls, if you like) to FirstReply. Your team still answers whenever they can.</p></details>
-  <details><summary>How long does setup take?</summary><p>About a week from the setup call, including testing with you.</p></details>
-  <details><summary>Who's behind FirstReply?</summary><p>A small automation studio that builds response systems for independent clinics. We work remotely, by video call and message, and you can reach us on Instagram at @firstreply.clinics.</p></details>
- </section>
-
- <section id="start">
-  <h2 style="text-align:center">Get a free check of your clinic's real reply time</h2>
-  <p class="sub" style="text-align:center;margin-left:auto;margin-right:auto">We'll send your clinic a test enquiry after hours (and try a call at lunchtime if you want), then send you exactly what a patient experienced, plus a short video of FirstReply answering the same enquiry. Free, no call needed.</p>
-  <form class="contact" id="cf" onsubmit="return false">
-   <label class="field"><span>Clinic name</span><input id="c_name" required autocomplete="organization" placeholder="e.g. Riverside Physio"></label>
-   <label class="field"><span>Town or website</span><input id="c_site" placeholder="e.g. Leeds, or riversidephysio.co.uk"></label>
-   <label class="field"><span>What should we test?</span>
-    <select id="c_what"><option>Website form + Instagram</option><option>Website form only</option><option>Instagram/Facebook only</option><option>All of it, including a lunchtime call</option><option>Just send me pricing details</option></select></label>
-   <label class="field"><span>Anything else? (optional)</span><textarea id="c_msg" rows="2" placeholder="e.g. we use Cliniko, 4 physios"></textarea></label>
-   <div class="btns"><button class="btn ig" id="send" type="button">Send via Instagram DM</button></div>
-   <p class="hint" style="margin-top:10px">This copies your details and opens a DM to @firstreply.clinics. Just paste and send. We reply within a few hours (UK evenings and weekends included).</p>
-   <div class="ok-note" id="okn"></div>
-  </form>
- </section>
-</main>
-
-<footer><div class="wrap">© 2026 FirstReply · Instagram <a href="https://ig.me/m/firstreply.clinics" style="color:inherit">@firstreply.clinics</a> · Examples on this page use fictional clinics and patients.</div></footer>
+<footer><div class="wrap">
+ <span><b style="color:var(--tx)">FirstReply</b> · The AI front desk for independent clinics · © 2026</span>
+ <span>Instagram <a href="https://ig.me/m/firstreply.clinics">@firstreply.clinics</a> · Clinics, patients and activity shown on this page are illustrative examples.</span>
+</div></footer>
 
 <script>
 const IG='https://ig.me/m/firstreply.clinics';
+/* live feed */
+const EVENTS=[
+ ['call','📞','Missed call answered','Shoulder pain · offered Thu 1 PM','1 ring',1],
+ ['web','🌐','Website form · 9:47 PM','Lower back · booked Thu 8:15 AM','38 sec',1],
+ ['ig','💬','Instagram DM · Sun 7:12 AM','Runner, knee pain · booked Tue 7:30 AM','41 sec',1],
+ ['call','📞','After-hours call · 7:52 PM','New patient · price question answered','1 ring',0],
+ ['web','🌐','Website form · 10:31 PM','Neck stiffness · booked Fri 9 AM','44 sec',1],
+ ['call','📞','Lunchtime call · 12:44 PM','Reschedule · moved to Mon 4 PM','1 ring',1],
+ ['ig','💬','Facebook message · Sat 6:05 PM','Sports massage · booked Sat 10 AM','33 sec',1],
+];
+const feed=document.getElementById('feed');let ei=0,ans=0,bk=0;
+function pushEv(){const e=EVENTS[ei++%EVENTS.length];ans++;if(e[5])bk++;
+ const d=document.createElement('div');d.className='ev';
+ d.innerHTML=`<div class="ic ${e[0]}">${e[1]}</div><div><div class="t">${e[2]}</div><div class="s">${e[3]}</div></div><span class="badge ok">⚡ ${e[4]}</span>`;
+ feed.prepend(d);while(feed.children.length>4)feed.lastChild.remove();
+ document.getElementById('k1').textContent=ans;document.getElementById('k2').textContent=bk}
+pushEv();pushEv();pushEv();setInterval(pushEv,2800);
+/* product tabs */
+const P={
+ call:{h:'Every call answered on the first ring.',p:'When your team is in treatment, at lunch or closed, unanswered calls forward to FirstReply. It answers like your best receptionist and books the patient while they\'re still on the line.',
+  li:['Checks live Cliniko availability for the right practitioner and appointment type','Creates the booking and texts the patient a confirmation','Answers prices, parking, referrals, insurance and first-visit questions','Says it\'s an AI assistant and that the call is recorded'],
+  head:['📞','Call · your clinic','AI assistant · recorded'],timer:'Booked in 24 sec',
+  m:[['sys','Answered on the 1st ring · 12:20 PM'],['in','Hi! Thanks for calling. I\'m the clinic\'s AI assistant, this call is recorded. How can I help?'],['out','I hurt my shoulder at the gym. Can I come in tomorrow?'],['in','Sorry to hear that! Tomorrow I have 1:00 PM with Sarah or 6:15 PM with Ben. Which is better?'],['out','1 PM please.'],['book','✅ Booked: Thu 1:00 PM with Sarah. Confirmation sent by SMS.']]},
+ web:{h:'Website enquiries answered in under a minute.',p:'Evening and weekend forms no longer wait until morning. Each one gets a personal reply with real times, while the patient is still deciding.',
+  li:['Replies by email or SMS from your clinic, in your tone','Offers two real times, or your booking link','Flags anything urgent or clinical to your team','Summarises every enquiry in your inbox'],
+  head:['🌐','Website enquiry','Replies instantly'],timer:'Replied in 38 sec',
+  m:[['sys','Tue 9:47 PM'],['out','Lower back pain for 2 weeks. Can I be seen this week?'],['in','Hi Tom, sorry your back\'s been playing up. Yes! Thursday 8:15 AM or Friday 5:30 PM with Sarah, our senior physio. Which suits you?'],['out','Thursday 8:15 please'],['book','✅ Booked: Thu 8:15 AM with Sarah. We\'ve sent the address and parking info.']]},
+ ig:{h:'Instagram and Facebook DMs, handled.',p:'Your social accounts bring enquiries at all hours. FirstReply answers them in seconds, so a like never turns into a lost patient.',
+  li:['Instagram and Facebook Messenger, one inbox','Answers price and service questions accurately','Books straight into the diary','Your team can take over any conversation'],
+  head:['💬','@yourclinic','Instagram · Active now'],timer:'Replied in 41 sec',
+  m:[['sys','Sun 7:12 AM'],['out','Hi! Do you treat running injuries? Knee pain on long runs. How much is a first appointment?'],['in','Hi Priya! Yes, running injuries are our favourite 🏃‍♀️ A first assessment is 45 minutes. Monday 12:30 or Tuesday 7:30 AM?'],['out','Tuesday 7:30!'],['book','✅ Booked: Tue 7:30 AM. See you then!']]}
+};
+let tmr=[];
+function showTab(k){const d=P[k];tmr.forEach(clearTimeout);tmr=[];
+ document.querySelectorAll('.tab').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===k));
+ document.getElementById('pfeat').innerHTML=`<h3>${d.h}</h3><p>${d.p}</p><ul>${d.li.map(x=>`<li>${x}</li>`).join('')}</ul>`;
+ const c=document.getElementById('chat');
+ c.innerHTML=`<span class="timer">⚡ ${d.timer}</span><div class="ch"><div class="av">${d.head[0]}</div><div><b>${d.head[1]}</b><span>${d.head[2]}</span></div></div>`;
+ d.m.forEach((m,i)=>tmr.push(setTimeout(()=>{const b=document.createElement('div');b.className='bub '+m[0];b.textContent=m[1];c.append(b)},i*900)));
+}
+document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>showTab(b.dataset.t)));
+showTab('call');
+/* audit */
 const val=n=>{const el=document.querySelector(`input[name="${n}"]:checked`);return el?+el.value:9999};
 const label=m=>m<=5?'under 5 min':m<=60?'within the hour':m<=180?'a few hours':m<1440?'12+ hours':m<9999?'next day':'not measured';
 let lastSummary='';
-document.getElementById('go').addEventListener('click',()=>{
-  const f=val('form'),d=val('dm'),c=val('call');
-  const enq=Math.max(1,+document.getElementById('enq').value||15), v=Math.max(20,+document.getElementById('val').value||300);
-  const ch=[['Website form',f],['Instagram/Facebook',d],['Missed call',c]];
-  const slow=ch.filter(x=>x[1]>5);
-  const worst=Math.max(f,d,c);
-  let grade,line;
-  if(!slow.length){grade='A · Fast';line='You already answer in minutes on every channel. You probably don’t need us, and that puts you ahead of most clinics.'}
-  else if(worst<=60){grade='B · Close';line='Mostly quick, but '+slow.map(x=>x[0].toLowerCase()).join(' and ')+' can wait up to an hour. People in pain often book whoever answers first.'}
-  else if(slow.length<3){grade='C · Leaking';line=slow.map(x=>x[0]).join(' and ')+' can wait hours. That’s where enquiries slip to the next clinic on Google.'}
-  else {grade='D · Leaking everywhere';line='Every channel can wait hours, evenings and weekends especially. Patients who message three clinics will usually have booked elsewhere by then.'}
-  // Conservative, adjustable assumption: about a third of enquiries arrive out of hours or while everyone is busy,
-  // and 1 in 5 of those slow-answered enquiries books elsewhere. Shown openly so the clinic can judge it.
-  const share=slow.length/3, lostWk=enq*0.35*share*0.2, lostMo=Math.round(lostWk*4.3*10)/10, money=Math.round(lostWk*4.3*v/10)*10;
-  lastSummary=`Grade ${grade}. Form: ${label(f)}, DMs: ${label(d)}, missed calls: ${label(c)}. ~${enq} enquiries/week.`;
-  const r=document.getElementById('res');
-  r.innerHTML=`<div class="grade">${grade}</div>
-   <div class="chips">${ch.map(x=>`<span class="chip ${x[1]>5?'slow':'ok'}">${x[0]}: ${label(x[1])}</span>`).join('')}</div>
-   <p>${line}</p>`+(slow.length?`<p>Rough estimate: <span class="big">${lostMo} patients</span> and <span class="big">£${money.toLocaleString('en-GB')}</span> a month could be going to faster clinics.</p>
-   <p style="font-size:13px">How we got this: we assume about 35% of your enquiries arrive out of hours or while everyone's in treatment, and 1 in 5 of those books elsewhere when the reply is slow. Your real number could be higher or lower. The free check below measures it properly.</p>`:'')+
-   `<div class="btns"><a class="btn" href="#start" style="background:var(--amber);color:#0f2a2e">Get the free real-world check</a></div>`;
-  r.classList.add('show');r.scrollIntoView({behavior:'smooth',block:'nearest'});
-});
+function score(){
+ const f=val('form'),d=val('dm'),c=val('call');
+ const enq=Math.max(1,+document.getElementById('enq').value||15),v=Math.max(20,+document.getElementById('val').value||300);
+ const ch=[['Website form',f],['Instagram',d],['Missed call',c]];
+ const pts=ch.reduce((s,x)=>s+(x[1]<=5?33.4:x[1]<=60?22:x[1]<=180?12:x[1]<1440?6:0),0);
+ const sc=Math.round(Math.min(100,pts));
+ const slow=ch.filter(x=>x[1]>5);
+ const lostWk=enq*0.35*(slow.length/3)*0.2,lostMo=Math.round(lostWk*4.3*10)/10,money=Math.round(lostWk*4.3*v/10)*10;
+ const col=sc>=80?'#5ef0c0':sc>=50?'#ffc65c':'#ff7a66';
+ const verdict=sc>=80?'You\'re already fast. Honestly, you may not need us.':sc>=50?'Close, but there are gaps where patients slip away.':'Patients are likely booking with faster clinics.';
+ lastSummary=`Score ${sc}/100. Form: ${label(f)}, DMs: ${label(d)}, calls: ${label(c)}. ~${enq} enquiries/week.`;
+ const C=2*Math.PI*78;
+ document.getElementById('score').innerHTML=`<div class="lbl">Your reply-speed score</div>
+  <div class="gauge"><svg width="180" height="180"><circle cx="90" cy="90" r="78" fill="none" stroke="rgba(255,255,255,.08)" stroke-width="14"/>
+  <circle cx="90" cy="90" r="78" fill="none" stroke="${col}" stroke-width="14" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${C*(1-sc/100)}" style="transition:stroke-dashoffset .8s"/></svg>
+  <div class="gv"><div><b>${sc}</b><span>out of 100</span></div></div></div>
+  <div class="chips">${ch.map(x=>`<span class="chip ${x[1]>5?'slow':'ok'}">${x[0]}: ${label(x[1])}</span>`).join('')}</div>
+  <p style="text-align:center;color:var(--tx)"><b>${verdict}</b></p>`+
+  (slow.length?`<p style="text-align:center;margin-top:16px">Estimated going to faster clinics</p><p style="text-align:center;margin:0"><span class="money">£${money.toLocaleString('en-GB')}</span><span style="color:var(--tx2)"> / month</span></p>
+  <p style="text-align:center;margin:2px 0 14px">≈ ${lostMo} patients a month</p>
+  <p class="fine">Assumes ~35% of enquiries arrive out of hours or mid-treatment, and 1 in 5 of those books elsewhere when the reply is slow. Your real figure may be higher or lower; the free audit measures it.</p>`:'')+
+  `<a class="btn btn-p" href="#start" style="width:100%;margin-top:14px">Get the free real-world audit</a>`;
+}
+document.getElementById('rt').addEventListener('input',score);score();
+/* contact */
 document.getElementById('send').addEventListener('click',async()=>{
-  const g=id=>document.getElementById(id).value.trim();
-  if(!g('c_name')){document.getElementById('c_name').focus();return}
-  const text=`TEST\nClinic: ${g('c_name')}\nWhere: ${g('c_site')||'-'}\nTest: ${g('c_what')}`+(g('c_msg')?`\nNote: ${g('c_msg')}`:'')+(lastSummary?`\nSelf-test: ${lastSummary}`:'');
-  let copied=false;try{await navigator.clipboard.writeText(text);copied=true}catch(e){}
-  const n=document.getElementById('okn');
-  n.innerHTML=copied?'Copied ✅ Instagram is opening. Paste your details into the DM and send.':'Copy this, then send it to us on Instagram:<br><textarea rows="5" style="width:100%;margin-top:8px;font:inherit">'+text.replace(/</g,'&lt;')+'</textarea>';
-  n.classList.add('show');
-  window.open(IG,'_blank','noopener');
+ const g=id=>document.getElementById(id).value.trim();
+ if(!g('c_name')){document.getElementById('c_name').focus();return}
+ const text=`AUDIT\nClinic: ${g('c_name')}\nWhere: ${g('c_site')||'-'}\nRequest: ${g('c_what')}`+(g('c_msg')?`\nNote: ${g('c_msg')}`:'')+(lastSummary?`\nSelf-check: ${lastSummary}`:'');
+ let copied=false;try{await navigator.clipboard.writeText(text);copied=true}catch(e){}
+ const n=document.getElementById('okn');
+ n.innerHTML=copied?'Copied ✅ Instagram is opening. Paste your details into the DM and send.':'Copy this, then send it to us on Instagram:<br><textarea rows="5" style="width:100%;margin-top:8px;font:inherit">'+text.replace(/</g,'&lt;')+'</textarea>';
+ n.classList.add('show');window.open(IG,'_blank','noopener');
 });
+/* reveal */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+setTimeout(()=>document.querySelectorAll('.reveal').forEach(e=>e.classList.add('in')),2500); // never leave content hidden
 </script>
 </body>
 </html>
