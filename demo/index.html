@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Talk to your AI receptionist · FirstReply</title>
+<meta name="description" content="Tap, talk, and watch it book you into the diary. The AI receptionist that answers your clinic's calls when the team can't.">
+<meta property="og:title" content="Talk to your AI receptionist">
+<meta property="og:description" content="Tap, talk, and watch it book you into the diary.">
+<meta property="og:image" content="https://minhaj-builds.github.io/firstreply/og.png">
+<meta name="robots" content="noindex">
+<link rel="icon" href="../favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#07131a;--ink2:#0c1d26;--ink3:#12303b;--line:rgba(255,255,255,.09);--line2:rgba(255,255,255,.16);
+--tx:#eaf4f4;--tx2:#a5bcbf;--tx3:#6f878b;--mint:#5ef0c0;--teal:#14b8a6;--amber:#ffc65c;--coral:#ff7a66}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--ink);color:var(--tx);font-family:"Inter Tight",Inter,system-ui,sans-serif;line-height:1.45;
+  min-height:100vh;-webkit-font-smoothing:antialiased}
+.wrap{max-width:980px;margin:0 auto;padding:28px 20px 60px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:600;color:var(--tx2);font-size:14px}
+.brand b{color:var(--mint)}
+h1{font-family:"Instrument Serif",Georgia,serif;font-weight:400;font-size:clamp(34px,6vw,54px);line-height:1.05;
+  margin:22px 0 10px;letter-spacing:-.01em}
+h1 em{color:var(--mint)}
+.lede{color:var(--tx2);font-size:17px;max-width:620px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:28px}
+@media(max-width:760px){.grid{grid-template-columns:1fr}}
+.card{background:var(--ink2);border:1px solid var(--line);border-radius:18px;padding:20px}
+.card h2{font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--tx3);font-weight:600;margin-bottom:14px}
+.callbox{display:flex;flex-direction:column;align-items:center;text-align:center;gap:14px;padding:26px 20px}
+#callBtn{width:132px;height:132px;border-radius:50%;border:0;cursor:pointer;background:var(--mint);color:#04261c;
+  font:700 17px "Inter Tight",sans-serif;box-shadow:0 0 0 0 rgba(94,240,192,.5);transition:transform .15s,background .2s;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px}
+#callBtn:hover{transform:scale(1.04)}
+#callBtn svg{width:34px;height:34px}
+#callBtn.live{background:var(--coral);color:#2b0a05;animation:pulse 1.6s infinite}
+#callBtn.wait{background:var(--amber);color:#2a1d00}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(255,122,102,.55)}70%{box-shadow:0 0 0 22px rgba(255,122,102,0)}100%{box-shadow:0 0 0 0 rgba(255,122,102,0)}}
+#status{color:var(--tx2);font-size:15px;min-height:22px}
+.hint{color:var(--tx3);font-size:13px;max-width:330px}
+.try{color:var(--tx2);font-size:14px;background:var(--ink3);border-radius:12px;padding:10px 14px;text-align:left;width:100%}
+.try b{color:var(--tx)}
+#transcript{height:230px;overflow-y:auto;display:flex;flex-direction:column;gap:8px;font-size:14px;margin-top:4px}
+.msg{padding:8px 12px;border-radius:12px;max-width:88%}
+.msg.ai{background:var(--ink3);align-self:flex-start}
+.msg.you{background:rgba(94,240,192,.14);align-self:flex-end;color:var(--tx)}
+.msg small{display:block;font-size:11px;color:var(--tx3);margin-bottom:2px}
+.empty{color:var(--tx3);font-size:14px}
+.day{margin-bottom:14px}
+.day h3{font-size:14px;font-weight:600;margin-bottom:8px;color:var(--tx)}
+.slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(122px,1fr));gap:6px}
+.slot{font-size:12.5px;border-radius:9px;padding:7px 9px;border:1px solid var(--line);color:var(--tx3);min-height:44px}
+.slot.free{border-color:rgba(94,240,192,.35);color:var(--mint)}
+.slot.busy{background:rgba(255,255,255,.03)}
+.slot.new{background:var(--mint);color:#04261c;border-color:var(--mint);font-weight:600;animation:pop .6s}
+.slot span{display:block;font-size:11px;opacity:.85;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@keyframes pop{0%{transform:scale(.8)}60%{transform:scale(1.08)}100%{transform:scale(1)}}
+#booked{display:none;margin-top:14px;padding:14px;border-radius:12px;background:rgba(94,240,192,.1);border:1px solid rgba(94,240,192,.4);font-size:14px}
+#booked b{color:var(--mint)}
+.cta{margin-top:22px;text-align:center;color:var(--tx2);font-size:15px}
+.cta b{color:var(--tx)}
+.legend{display:flex;gap:14px;font-size:12px;color:var(--tx3);margin-bottom:12px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="brand"><b>●</b> FirstReply · AI receptionist for clinics</div>
+  <h1>Hi <span id="clinicHead">there</span> 👋<br>this is <em>your</em> AI receptionist</h1>
+  <p class="lede">Pretend you're a patient ringing while the whole team is with patients. Tap the button, ask for an
+    appointment, and watch it book you into the clinic diary, live. Takes about 2 minutes.</p>
+
+  <div class="grid">
+    <div class="card">
+      <div class="callbox">
+        <button id="callBtn" aria-label="Start the call">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>
+          <span id="btnLabel">Tap to call</span>
+        </button>
+        <div id="status">Ready when you are</div>
+        <div class="try"><b>Try saying:</b> "Hi, I hurt my back lifting, have you got a morning free?"</div>
+        <div class="hint">Your browser will ask to use the microphone. It's a demo diary, so a made-up name and number are fine.</div>
+      </div>
+      <h2>Live call</h2>
+      <div id="transcript"><div class="empty">The conversation shows up here as you talk.</div></div>
+    </div>
+
+    <div class="card">
+      <h2 id="diaryTitle">Clinic diary</h2>
+      <div class="legend"><span><i style="background:rgba(94,240,192,.35)"></i>free</span><span><i style="background:rgba(255,255,255,.08)"></i>booked</span><span><i style="background:var(--mint)"></i>booked by the AI</span></div>
+      <div id="diary"></div>
+      <div id="booked"></div>
+    </div>
+  </div>
+
+  <p class="cta">This is the same receptionist that would pick up <b>your clinic's</b> missed and after-hours calls,
+    booking straight into your Cliniko diary.<br>Like it? <b>Just reply to our message on Instagram.</b></p>
+</div>
+
+<script type="module">
+// ---- settings (the public key is meant to be in web pages; the private key never goes here) ----
+const VAPI_PUBLIC_KEY = '89f436d9-13a1-4016-906d-b660e148d519';
+const ASSISTANT_ID = '455181c1-8283-4d2d-b072-eca0491a0092';
+
+// ---- per-clinic link: ?clinic=Titan%20Physio&tz=Europe/Dublin&type=physio ----
+const q = new URLSearchParams(location.search);
+const clinic = (q.get('clinic') || 'Riverside Physio').slice(0, 60);
+const tz = q.get('tz') || 'Europe/London';
+const isChiro = /chiro/i.test(q.get('type') || clinic);
+const isOsteo = /osteo/i.test(q.get('type') || clinic);
+const pract = isChiro ? 'chiropractor' : isOsteo ? 'osteopath' : 'physio';
+const ctype = isChiro ? 'chiropractic' : isOsteo ? 'osteopathy' : 'physiotherapy';
+const region = tz.startsWith('Australia') ? 'AU' : tz.startsWith('Pacific/Auckland') ? 'NZ' : tz === 'Europe/Dublin' ? 'IE' : 'UK';
+const english = { AU: 'Australian', NZ: 'New Zealand', IE: 'Irish', UK: 'British' }[region];
+const emergency = { AU: 'triple zero, 000', NZ: '111', IE: '112 or 999', UK: '999' }[region];
+document.getElementById('clinicHead').textContent = clinic;
+document.getElementById('diaryTitle').textContent = clinic + ' · diary';
+document.title = clinic + ' · your AI receptionist';
+
+// ---- a believable diary: next 3 working days in the clinic's time zone, ~60% already booked ----
+const CLOSED = ['12-25', '12-26', '12-28', '01-01']; // 12-28 = Boxing Day holiday moved to Monday in 2026
+const fmt = (d, o) => new Intl.DateTimeFormat('en-GB', { timeZone: tz, ...o }).format(d);
+const names = ['J. Walsh', 'P. Singh', 'M. Brown', 'A. Kelly', 'S. Chen', 'L. Murphy', 'R. Patel', 'E. Jones', 'T. Nguyen', 'C. Byrne', 'K. Smith', 'D. Lee'];
+let seed = [...clinic].reduce((a, c) => a + c.charCodeAt(0), 7);
+const rnd = () => (seed = (seed * 9301 + 49297) % 233280) / 233280;
+const days = [];
+let cursor = new Date(Date.now() + 864e5);
+while (days.length < 3) {
+  const wd = fmt(cursor, { weekday: 'short' });
+  const md = fmt(cursor, { month: '2-digit', day: '2-digit' }).split('/').reverse().join('-');
+  if (wd !== 'Sat' && wd !== 'Sun' && !CLOSED.includes(md)) days.push(new Date(cursor));
+  cursor = new Date(cursor.getTime() + 864e5);
+}
+const TIMES = ['9:00 am', '9:45 am', '10:30 am', '11:15 am', '12:00 pm', '2:00 pm', '2:45 pm', '3:30 pm', '4:15 pm', '5:00 pm'];
+const slots = []; let n = 0;
+for (const d of days) for (const t of TIMES) {
+  n++; const busy = rnd() < 0.6;
+  slots.push({ id: 'S' + n, day: fmt(d, { weekday: 'long', day: 'numeric', month: 'long' }), time: t, busy,
+    who: busy ? names[Math.floor(rnd() * names.length)] : '' });
+}
+// keep at least 3 free per day so the AI always has choices
+for (const d of new Set(slots.map(s => s.day))) {
+  const ds = slots.filter(s => s.day === d);
+  for (let i = 0; ds.filter(s => !s.busy).length < 3 && i < ds.length; i += 3) { ds[i].busy = false; ds[i].who = ''; }
+}
+
+function renderDiary() {
+  const el = document.getElementById('diary'); el.innerHTML = '';
+  for (const d of new Set(slots.map(s => s.day))) {
+    const box = document.createElement('div'); box.className = 'day';
+    box.innerHTML = `<h3>${d}</h3><div class="slots"></div>`;
+    for (const s of slots.filter(x => x.day === d)) {
+      const c = document.createElement('div');
+      c.className = 'slot ' + (s.mine ? 'new' : s.busy ? 'busy' : 'free');
+      c.innerHTML = `${s.time}<span>${s.mine ? '✓ ' + s.who : s.busy ? s.who : 'free'}</span>`;
+      box.querySelector('.slots').appendChild(c);
+    }
+    el.appendChild(box);
+  }
+}
+renderDiary();
+const freeList = () => slots.filter(s => !s.busy).map(s => `- ${s.day} at ${s.time} (slot_id ${s.id})`).join('\n');
+
+// ---- transcript ----
+const tr = document.getElementById('transcript');
+let partial = null, done = '';
+function say(role, text, final) {
+  tr.querySelector('.empty')?.remove();
+  if (!partial || partial.dataset.role !== role) {
+    partial = document.createElement('div'); partial.className = 'msg ' + (role === 'assistant' ? 'ai' : 'you');
+    partial.dataset.role = role; tr.appendChild(partial); done = '';
+  }
+  partial.innerHTML = `<small>${role === 'assistant' ? 'Receptionist' : 'You'}</small>${(done + text).replace(/</g, '&lt;')}`;
+  if (final) done += text.trim() + ' ';
+  tr.scrollTop = tr.scrollHeight;
+}
+
+// ---- booking from the AI's tool call ----
+function book(args) {
+  const a = typeof args === 'string' ? JSON.parse(args || '{}') : (args || {});
+  const s = slots.find(x => x.id === String(a.slot_id || '').trim().toUpperCase());
+  if (!s) return;
+  s.busy = true; s.mine = true;
+  s.who = [a.first_name, (a.last_name || '').slice(0, 1) && (a.last_name || '').slice(0, 1) + '.'].filter(Boolean).join(' ');
+  renderDiary();
+  const b = document.getElementById('booked');
+  b.style.display = 'block';
+  b.innerHTML = `<b>New booking by the AI receptionist</b><br>${s.day}, ${s.time} · ${a.first_name || ''} ${a.last_name || ''}` +
+    (a.reason ? ` · ${String(a.reason).replace(/</g, '&lt;')}` : '') +
+    `<br><span style="color:var(--tx3)">In your clinic this lands in Cliniko and the patient gets a text.</span>`;
+}
+
+if (q.has('debug')) window.__fr = { book, slots, freeList, say };
+
+// ---- call ----
+const btn = document.getElementById('callBtn'), label = document.getElementById('btnLabel'), status = document.getElementById('status');
+let vapi = null, live = false;
+async function getVapi() {
+  if (vapi) return vapi;
+  const mod = await import('https://esm.sh/@vapi-ai/web@3.1.1');
+  const Vapi = mod.default?.default || mod.default;
+  vapi = new Vapi(VAPI_PUBLIC_KEY);
+  vapi.on('call-start', () => { live = true; btn.className = 'live'; label.textContent = 'Hang up'; status.textContent = 'Connected · talk normally'; });
+  vapi.on('call-end', () => { live = false; btn.className = ''; label.textContent = 'Call again'; status.textContent = 'Call ended'; });
+  vapi.on('speech-start', () => { status.textContent = 'Receptionist speaking…'; });
+  vapi.on('speech-end', () => { status.textContent = 'Listening…'; });
+  vapi.on('error', e => { console.error(e); status.textContent = 'Something went wrong, tap to try again'; btn.className = ''; label.textContent = 'Tap to call'; live = false; });
+  vapi.on('message', m => {
+    if (m.type === 'transcript') say(m.role, m.transcript, m.transcriptType === 'final');
+    if (m.type === 'tool-calls') for (const c of (m.toolCallList || m.toolCalls || []))
+      if ((c.function?.name || c.name) === 'book_appointment') book(c.function?.arguments ?? c.arguments);
+  });
+  return vapi;
+}
+btn.addEventListener('click', async () => {
+  if (VAPI_PUBLIC_KEY.startsWith('PASTE')) { status.textContent = 'Demo not switched on yet (public key missing)'; return; }
+  try {
+    const v = await getVapi();
+    if (live) { v.stop(); return; }
+    btn.className = 'wait'; label.textContent = 'Connecting'; status.textContent = 'Allow the microphone if asked…';
+    await v.start(ASSISTANT_ID, { variableValues: {
+      clinic_name: clinic, clinic_type: ctype, practitioner: pract, english, emergency,
+      today: fmt(new Date(), { weekday: 'long', day: 'numeric', month: 'long' }), slots: freeList() } });
+  } catch (e) { console.error(e); status.textContent = 'Could not start the call, tap to try again'; btn.className = ''; label.textContent = 'Tap to call'; }
+});
+</script>
+</body>
+</html>
