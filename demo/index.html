@@ -97,7 +97,7 @@ h1 em{color:var(--mint)}
   </div>
 
   <p class="cta">This is the same receptionist that would pick up <b>your clinic's</b> missed and after-hours calls,
-    booking straight into your Cliniko diary.<br>Like it? <b>Just reply to our message on Instagram.</b></p>
+    booking straight into your clinic diary.<br>Like it? <b>Just reply to our message on Instagram.</b></p>
 </div>
 
 <script type="module">
@@ -154,6 +154,7 @@ function renderDiary() {
     box.innerHTML = `<h3>${d}</h3><div class="slots"></div>`;
     for (const s of slots.filter(x => x.day === d)) {
       const c = document.createElement('div');
+      c.dataset.slot = s.id;
       c.className = 'slot ' + (s.mine ? 'new' : s.busy ? 'busy' : 'free');
       c.innerHTML = `${s.time}<span>${s.mine ? '✓ ' + s.who : s.busy ? s.who : 'free'}</span>`;
       box.querySelector('.slots').appendChild(c);
@@ -190,7 +191,9 @@ function book(args) {
   b.style.display = 'block';
   b.innerHTML = `<b>New booking by the AI receptionist</b><br>${s.day}, ${s.time} · ${a.first_name || ''} ${a.last_name || ''}` +
     (a.reason ? ` · ${String(a.reason).replace(/</g, '&lt;')}` : '') +
-    `<br><span style="color:var(--tx3)">In your clinic this lands in Cliniko and the patient gets a text.</span>`;
+    `<br><span style="color:var(--tx3)">In your clinic this lands in your own diary and the patient gets a text.</span>`;
+  // on a phone the diary sits below the call button, so bring the new booking into view
+  document.querySelector(`[data-slot="${s.id}"]`)?.scrollIntoView({ behavior: 'smooth', block: 'center' });
 }
 
 if (q.has('debug')) window.__fr = { book, slots, freeList, say };
